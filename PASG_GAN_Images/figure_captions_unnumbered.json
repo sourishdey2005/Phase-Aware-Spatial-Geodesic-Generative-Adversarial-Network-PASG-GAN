@@ -1,0 +1,122 @@
+[
+  {
+    "file": "six_by_six_real_vs_pasg_gan_biophysical_audit.png",
+    "caption": "Six-by-six multi-domain biophysical comparison matrix contrasting Ground Truth Session E recordings against PASG-GAN synthesized cohorts and residual discrepancy maps across C3/C4 time-domain waveforms, 4-40 Hz log-power spectral density, mu-band wPLI connectivity, low-beta-band wPLI connectivity, left-hand contralateral C4 ERD topography, and right-hand contralateral C3 ERD topography."
+  },
+  {
+    "file": "seven_by_seven_all_models_comparative_matrix.png",
+    "caption": "Seven-by-seven comprehensive comparative grid evaluating PASG-GAN alongside all six benchmark baselines (DCGAN-EEG, WGAN-GP, SpectroGAN, cVAE-EEG, DDPM-EEG, and Riemannian-Mixup) across mu-band wPLI connectivity matrices, residual wPLI error maps, left-hand and right-hand ERD topographies, 4-40 Hz log-PSD profiles, C3-C4 phase-space Lissajous orbits, and normalized seven-metric composite profiles."
+  },
+  {
+    "file": "distributional_and_topological_fidelity_benchmark.png",
+    "caption": "Distributional and neuro-topological fidelity benchmarks on held-out Session E across PASG-GAN and six comparator baselines."
+  },
+  {
+    "file": "spherical_geodesic_manifold_and_spatial_priors.png",
+    "caption": "Three-dimensional cranial geometry modeling and spatial graph prior sensitivity comparing spherical geodesic arc distances, Euclidean chord distances, binary k-NN graphs, and unconstrained spatial attention."
+  },
+  {
+    "file": "three_dimensional_geogat_and_wpli_surfaces.png",
+    "caption": "Three-dimensional surface analysis of Geo-GAT spatial attention decay and pairwise mu-band wPLI topological error surfaces."
+  },
+  {
+    "file": "three_dimensional_scalp_topography_and_connectome.png",
+    "caption": "Three-dimensional cranial ERD surfaces and top-18% thresholded mu-band wPLI functional connectomes comparing PASG-GAN against DCGAN-EEG."
+  },
+  {
+    "file": "three_dimensional_manifold_stft_and_calibration_surfaces.png",
+    "caption": "Three-dimensional latent feature embeddings, C3-C4 spatiotemporal phase trajectories, time-frequency ERD desynchronization surfaces, and few-shot calibration response surfaces."
+  },
+  {
+    "file": "relative_percentage_gains_over_de_novo_baselines.png",
+    "caption": "Relative percentage error reductions achieved by PASG-GAN over all five de novo neural generative baselines across EEG-FID, MMD, mu/beta surrogate wPLI, and contralateral ERD lateralization."
+  },
+  {
+    "file": "ablation_and_spatial_prior_decomposition.png",
+    "caption": "Systematic architectural, spatial prior, and neuro-physiological loss ablation analysis across EEG-FID, kernel MMD, mu-band wPLI error, and contralateral C3/C4 ERD lateralization error."
+  },
+  {
+    "file": "frequency_specific_wpli_supervision_tradeoff.png",
+    "caption": "Frequency-specific analysis of multi-band wPLI topological supervision illustrating mu-band preservation versus low-beta spectral smoothing trade-offs."
+  },
+  {
+    "file": "graph_theoretic_network_biomarkers.png",
+    "caption": "Scalp-electrode functional graph-theoretic biomarkers extracted from 75th-percentile thresholded mu-band wPLI sensor graphs."
+  },
+  {
+    "file": "ocular_transient_and_eog_negative_control_audit.png",
+    "caption": "Subject-level ocular transient audit across N = 9 participants using the reference-validated blink/saccade detector (F1 = 0.86) alongside the exploratory unpaired frontal-EOG negative control."
+  },
+  {
+    "file": "surrogate_wpli_bias_and_multitrial_equivalence.png",
+    "caption": "Mathematical characterization and empirical validation of the single-epoch differentiable wPLI surrogate against conventional multi-trial ensemble Welch wPLI."
+  },
+  {
+    "file": "ddp_training_convergence_dynamics.png",
+    "caption": "Optimization dynamics of PASG-GAN over 350 Distributed Data Parallel epochs on dual NVIDIA Tesla T4 GPUs."
+  },
+  {
+    "file": "downstream_multi_decoder_and_inductive_benchmarks.png",
+    "caption": "Downstream motor imagery decoding across heterogeneous classifiers comparing transductive Session E alignment against strictly inductive source-only alignment."
+  },
+  {
+    "file": "subject_wise_cross_session_audit.png",
+    "caption": "Subject-wise cross-session decoding audit with FBCNet across participants S01-S09 comparing Real Only, PASG-GAN, and DCGAN-EEG."
+  },
+  {
+    "file": "loso_few_shot_calibration_and_weighting.png",
+    "caption": "Nine-fold Leave-One-Subject-Out few-shot calibration analysis using 15% target calibration trials (~44 trials) with and without weighted PASG-GAN augmentation."
+  },
+  {
+    "file": "external_validation_bcic_iv_2b.png",
+    "caption": "Independent external cross-session validation on BCI Competition IV Dataset 2b across participants B01-B09 averaged over three random seeds."
+  },
+  {
+    "file": "preprocessing_covariance_alignment_and_erd_preservation.png",
+    "caption": "Mathematical verification of Euclidean Covariance Alignment, session-level channel standardization, and C3/C4 ERD lateralization preservation."
+  },
+  {
+    "file": "sinc_filterbank_and_spectral_decomposition.png",
+    "caption": "Differentiable Sinc-Hilbert time-frequency decomposition and broadband spectral alignment across models."
+  },
+  {
+    "file": "four_class_motor_imagery_scalp_topographies.png",
+    "caption": "Synthesized mu-band (8-13 Hz) event-related desynchronization scalp topographies across Left Hand, Right Hand, Both Feet, and Tongue motor imagery classes."
+  },
+  {
+    "file": "generative_diversity_memorization_and_fid_stability.png",
+    "caption": "Generative diversity, anti-memorization audit, latent geodesic interpolation, and finite-sample stability of domain-specific EEG-FID."
+  },
+  {
+    "file": "computational_complexity_and_runtime_profile.png",
+    "caption": "Computational efficiency, inference throughput, FLOP allocation, and GPU memory scaling on NVIDIA Tesla T4 hardware."
+  },
+  {
+    "file": "tstr_calibration_curves_and_statistical_audit.png",
+    "caption": "Diagnostic analysis of within-session versus cross-session TSTR, calibration efficiency, multi-seed consistency, and statistical significance across endpoints."
+  },
+  {
+    "file": "channel_power_and_hemispheric_lateralization.png",
+    "caption": "Channel-wise mu-band power preservation and hemispheric lateralization index distributions for left-hand and right-hand motor imagery."
+  },
+  {
+    "file": "sensor_hub_centrality_and_degree_alignment.png",
+    "caption": "Sensor-space node strength and functional hub preservation across the 22 scalp electrodes."
+  },
+  {
+    "file": "temporal_erd_envelopes_and_phase_lag_distribution.png",
+    "caption": "Time-domain C3/C4 waveforms, instantaneous ERD power envelopes, non-zero phase-lag distributions, and frequency-resolved spectral errors."
+  },
+  {
+    "file": "inter_subject_covariate_shift_and_cohort_spread.png",
+    "caption": "Inter-subject cross-session covariance drift before and after Euclidean Alignment and cohort-wide accuracy distributions."
+  },
+  {
+    "file": "class_wise_confusion_and_conditioning_fidelity.png",
+    "caption": "Class-conditional confusion matrices, per-class recall, and uniform mu-band wPLI topological fidelity across Left Hand, Right Hand, Both Feet, and Tongue tasks."
+  },
+  {
+    "file": "master_hypothesis_and_effect_size_summary.png",
+    "caption": "Master summary of experimental validation across hypotheses H1-H4, rejection-sampling confidence shifts, and rank-biserial effect sizes."
+  }
+]
