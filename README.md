@@ -181,24 +181,3 @@ python scripts/eval_downstream_bci.py --config configs/bcic_iv_2b.yaml
 
 ---
 
-## Citation
-
-```bibtex
-@article{dey2026pasggan,
-  title   = {Phase-Aware Spatial-Geodesic Generative Adversarial Network (PASG-GAN) for Topology-Preserving and Low-Artifact Motor Imagery Electroencephalography Synthesis},
-  author  = {Dey, Sourish and Dutta, Arunima and Sawant, Sunil Kumar and Parida, Ajaya Kumar},
-  journal = {Computers in Biology and Medicine},
-  year    = {2026}
-}
-
-```
-
----
-
-## Ethics & Data Availability
-
-Uses publicly available, anonymized Graz University of Technology BCI Competition IV Datasets 2a and 2b (`https://www.bbci.de/competition/iv/`). No new human or animal experiments were performed.
-
-```
-
-```
