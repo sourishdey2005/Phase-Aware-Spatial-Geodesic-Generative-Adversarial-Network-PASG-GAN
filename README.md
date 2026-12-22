@@ -62,19 +62,17 @@ Data scarcity, day-to-day non-stationarity, and prolonged calibration sessions r
 $$\tilde{\mathbf{X}}^{(n)} = \bar{\mathbf{R}}_{s,\mathcal{D}}^{-1/2}\mathbf{X}^{(n)}, \qquad \hat{X}_{c,t}^{(n)} = \frac{\tilde{X}_{c,t}^{(n)} - \mu_{c,\mathcal{D}}}{\sigma_{c,\mathcal{D}} + \epsilon}$$
 
 ### 2. Spherical Geodesic Distance & Geo-GAT Attention
-$$D_{\text{geo}}(i,j) = \frac{1}{\pi}\arccos\!\left(\operatorname{clip}(\hat{\mathbf{p}}_i^\top \hat{\mathbf{p}}_j, -1, 1)\right), \qquad \mathbf{A}^{(l,h)} = \operatorname{softmax}_j\!\left(\frac{\mathbf{Q}^{(l,h)}(\mathbf{K}^{(l,h)})^\top}{\sqrt{d_k}} - \gamma_l \mathbf{D}_{\text{geo}}\right)$$
+$$D_{\mathrm{geo}}(i,j) = \frac{1}{\pi}\arccos\left(\mathrm{clip}(\hat{\mathbf{p}}_i^\top \hat{\mathbf{p}}_j, -1, 1)\right), \qquad \mathbf{A}^{(l,h)} = \mathrm{softmax}_j\left(\frac{\mathbf{Q}^{(l,h)}(\mathbf{K}^{(l,h)})^\top}{\sqrt{d_k}} - \gamma_l \mathbf{D}_{\mathrm{geo}}\right)$$
 
 ### 3. FiLM Conditioning & Global Trial-Level RMS Scaling
-$$\operatorname{FiLM}(\mathbf{H}, \mathbf{c})_{b,f,c,t} = H_{b,f,c,t}\cdot\big(1 + \gamma_{b,f}(\mathbf{c})\big) + \beta_{b,f}(\mathbf{c}), \qquad \hat{\mathbf{x}}_b = \alpha_{\text{out}}\frac{\mathbf{O}_b}{\sqrt{\frac{1}{CT}\sum_{c,t} O_{b,c,t}^2 + \epsilon}}$$
+$$\mathrm{FiLM}(\mathbf{H}, \mathbf{c})_{b,f,c,t} = H_{b,f,c,t}\cdot\big(1 + \gamma_{b,f}(\mathbf{c})\big) + \beta_{b,f}(\mathbf{c}), \qquad \hat{\mathbf{x}}_b = \alpha_{\mathrm{out}}\frac{\mathbf{O}_b}{\sqrt{\frac{1}{CT}\sum_{c,t} O_{b,c,t}^2 + \epsilon}}$$
 
 ### 4. Sinc-Hilbert Surrogate wPLI
-$$\mathbf{z}_b = \operatorname{IFFT}_t\!\big(\operatorname{FFT}_t(\mathbf{x}_{\text{bands}}[:,b]) \odot \mathbf{M}\big), \qquad \operatorname{wPLI}_b(i,j) = \operatorname{clip}\!\left(\frac{\left\vert{}\frac{1}{T}\sum_t \mathfrak{I}\{S_{ij,b}(t)\}\right\vert{}}{\frac{1}{T}\sum_t \vert{}\mathfrak{I}\{S_{ij,b}(t)\}\vert{} + 10^{-6}}, 0, 1\right)(1 - \delta_{ij})$$
+$$\mathbf{z}_b = \mathrm{IFFT}_t\big(\mathrm{FFT}_t(\mathbf{x}_{\mathrm{bands}}[:,b]) \odot \mathbf{M}\big), \qquad \mathrm{wPLI}_b(i,j) = \mathrm{clip}\left(\frac{\left|\frac{1}{T}\sum_t \mathrm{Im}\{S_{ij,b}(t)\}\right|}{\frac{1}{T}\sum_t |\mathrm{Im}\{S_{ij,b}(t)\}| + 10^{-6}}, 0, 1\right)(1 - \delta_{ij})$$
 
 ### 5. Composite Generator & Sample-Weighted Augmentation Objectives
-$$\mathcal{L}_G = \mathcal{L}_{\text{adv},G} + \lambda_{\text{cls}}\mathcal{L}_{\text{cls},G} + \lambda_{\text{topo}}\mathcal{L}_{\text{topo}} + \lambda_{\text{ERD}}\mathcal{L}_{\text{ERD}} + \lambda_{\text{PSD}}\mathcal{L}_{\text{PSD}}$$
-$$\mathcal{L}_{\text{aug}}(\phi) = \frac{1}{\vert{}\mathcal{D}_{\text{real}}\vert{} + \vert{}\mathcal{D}_{\text{syn}}\vert{}}\left[\sum_{(\mathbf{x}_i,y_i)\in\mathcal{D}_{\text{real}}} \mathcal{L}_{\text{CE}}(h_\phi(\mathbf{x}_i), y_i) + w_{\text{syn}}\sum_{(\hat{\mathbf{x}}_j,y_j)\in\mathcal{D}_{\text{syn}}} \mathcal{L}_{\text{CE}}(h_\phi(\hat{\mathbf{x}}_j), y_j)\right]$$
-
----
+$$\mathcal{L}_G = \mathcal{L}_{\mathrm{adv},G} + \lambda_{\mathrm{cls}}\mathcal{L}_{\mathrm{cls},G} + \lambda_{\mathrm{topo}}\mathcal{L}_{\mathrm{topo}} + \lambda_{\mathrm{ERD}}\mathcal{L}_{\mathrm{ERD}} + \lambda_{\mathrm{PSD}}\mathcal{L}_{\mathrm{PSD}}$$
+$$\mathcal{L}_{\mathrm{aug}}(\phi) = \frac{1}{|\mathcal{D}_{\mathrm{real}}| + |\mathcal{D}_{\mathrm{syn}}|}\left[\sum_{(\mathbf{x}_i,y_i)\in\mathcal{D}_{\mathrm{real}}} \mathcal{L}_{\mathrm{CE}}(h_\phi(\mathbf{x}_i), y_i) + w_{\mathrm{syn}}\sum_{(\hat{\mathbf{x}}_j,y_j)\in\mathcal{D}_{\mathrm{syn}}} \mathcal{L}_{\mathrm{CE}}(h_\phi(\hat{\mathbf{x}}_j), y_j)\right]$$
 
 ## Datasets & Hygiene
 
