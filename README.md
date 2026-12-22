@@ -1,10 +1,12 @@
 # PASG-GAN: Phase-Aware Spatial-Geodesic Generative Adversarial Network
 
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![CUDA](https://img.shields.io/badge/CUDA-12.x-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda-toolkit)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![BCI Competition IV](https://img.shields.io/badge/Benchmark-BCIC%20IV%202a%20%26%202b-0B5394)](#datasets--hygiene)
-[![Status](https://img.shields.io/badge/Manuscript-Elsevier%20cas--dc%20Ready-success)](#reproducibility-package)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![CUDA](https://img.shields.io/badge/CUDA-12.x-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda-toolkit)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0B5394?style=for-the-badge)](LICENSE)
+[![Benchmark](https://img.shields.io/badge/Datasets-BCIC%20IV%202a%20%26%202b-117864?style=for-the-badge)](#datasets--hygiene)
+[![Reproducibility](https://img.shields.io/badge/Reproducibility-3--Seed%20DDP-D35400?style=for-the-badge)](#quickstart--reproducibility-commands)
+[![Status](https://img.shields.io/badge/Manuscript-Elsevier%20cas--dc-8E44AD?style=for-the-badge)](#citation)
 
 Official reproducibility repository for **Phase-Aware Spatial-Geodesic Generative Adversarial Network (PASG-GAN) for Topology-Preserving and Low-Artifact Motor Imagery Electroencephalography Synthesis**.
 
@@ -13,7 +15,8 @@ Official reproducibility repository for **Phase-Aware Spatial-Geodesic Generativ
 ## Table of Contents
 
 - [Overview](#overview)
-- [Key Architectural Contributions](#key-architectural-contributions)
+- [Why PASG-GAN Outperforms Existing Baselines](#why-pasg-gan-outperforms-existing-baselines)
+- [Mathematical Formulation & Core Equations](#mathematical-formulation--core-equations)
 - [Datasets & Hygiene](#datasets--hygiene)
 - [Headline Results (BCIC IV-2a & 2b)](#headline-results-bcic-iv-2a--2b)
 - [Repository Structure](#repository-structure)
@@ -27,18 +30,47 @@ Official reproducibility repository for **Phase-Aware Spatial-Geodesic Generativ
 
 ## Overview
 
-Data scarcity, day-to-day non-stationarity, and lengthy calibration sessions limit the clinical deployment of non-invasive motor imagery brain-computer interfaces (MI-BCIs). Most existing EEG generative models treat multi-channel scalp recordings as Euclidean 1D sequences or magnitude spectrograms, overlooking cranial geometry, sensor-space phase synchronization, contralateral $\mu$-band ERD lateralization, and ocular transients.
+Data scarcity, day-to-day non-stationarity, and prolonged calibration sessions remain major barriers to clinical adoption of non-invasive motor imagery brain-computer interfaces (MI-BCIs). Most existing EEG generative models treat multi-channel scalp recordings as flat 1D sequences or 2D magnitude spectrograms, ignoring 3D cranial geometry, sensor-space phase synchronization, contralateral $\mu$-band event-related desynchronization (ERD), and ocular transients.
 
-**PASG-GAN** embeds 3D spherical scalp geodesic distance priors into multi-head spatial graph attention layers inside a FiLM-conditioned residual generator, pairs it with a differentiable Sinc-Hilbert single-epoch surrogate connectivity module ($\text{wPLI}$ and $\text{PLV}$), and trains against a Tri-Branch Projection Discriminator with auxiliary class conditioning and lazy $\text{R}_1$ regularization.
+**PASG-GAN** addresses these gaps by integrating biophysical geometry and phase-lagged connectivity directly into adversarial synthesis:
+
+1. **Geodesic-Prior Temporal-Graph Generator ($G_\theta$):** Biases multi-head spatial graph attention with normalized great-circle distances $\mathbf{D}_{\text{geo}}$ on the 10–20 unit sphere, modulates features via Feature-wise Linear Modulation (FiLM), and preserves intra-trial $\text{C3}/\text{C4}$ power ratios via global trial-level RMS scaling.
+2. **Differentiable Sinc-Hilbert Connectivity Surrogate ($\Phi_{\text{conn}}$):** Computes multi-band single-epoch surrogate Weighted Phase Lag Index ($\text{wPLI}$) and Phase Locking Value ($\text{PLV}$) tensors in FP32 during backpropagation.
+3. **Tri-Branch Projection Discriminator ($D_\psi$):** Jointly critiques temporal waveforms, log-STFT spectrograms, and 8-channel connectivity tensors under spectral normalization, projection conditioning, AC-GAN classification loss, and lazy $\text{R}_1$ regularization.
+4. **Leakage-Controlled Calibration:** Pairs a Session-T EEGNet teacher ($6\times$ rejection sampling) with sample-weighted empirical risk minimization ($w_{\text{syn}} = 0.40$ full-session, $w_{\text{syn}} = 0.25$ for 15% LOSO).
 
 ---
 
-## Key Architectural Contributions
+## Why PASG-GAN Outperforms Existing Baselines
 
-- **Geodesic-Prior Temporal-Graph Generator ($G_\theta$):** Combines dual-embedding FiLM conditioning (class $y$, subject $s$), multi-scale dilated `ResTemporalFiLM` blocks ($25 \rightarrow 125 \rightarrow 500 \rightarrow 1000$ samples at $250\text{ Hz}$), interleaved `Geo-GAT` layers biased by $-\gamma_l \mathbf{D}_{\text{geo}}$, and global trial-level RMS scaling to preserve intra-trial $\text{C3}/\text{C4}$ power ratios.
-- **Differentiable Sinc-Hilbert Connectivity Surrogate ($\Phi_{\text{conn}}$):** Uses 65-tap Hamming-windowed Sinc filters across $\theta$ ($4\text{–}8\text{ Hz}$), $\mu$ ($8\text{–}13\text{ Hz}$), $\beta_{\text{low}}$ ($13\text{–}20\text{ Hz}$), and $\beta_{\text{high}}$ ($20\text{–}30\text{ Hz}$) with FP32 FFT-Hilbert quadrature to compute sensor-space $\text{wPLI}$ and $\text{PLV}$ tensors during backpropagation.
-- **Tri-Branch Projection Discriminator ($D_\psi$):** Evaluates temporal waveforms, log-STFT spectrograms, and 8-channel connectivity tensors under spectral normalization, projection conditioning, AC-GAN cross-entropy supervision, and lazy $\text{R}_1$ penalty.
-- **Leakage-Controlled Calibration Pipeline:** Uses a Session-T-trained EEGNet teacher for $6\times$ candidate rejection sampling and sample-weighted empirical risk minimization ($w_{\text{syn}} = 0.40$ full-session, $w_{\text{syn}} = 0.25$ for 15% LOSO).
+| Paradigm / Baseline | Primary Failure Mode on MI-EEG | How PASG-GAN Improves Upon It |
+| :--- | :--- | :--- |
+| **DCGAN-EEG** | Treats 22 channels as a flat 1D grid; lacks geodesic priors and phase-lag supervision, causing severe wPLI error (`0.3126`) and high clustering inflation (`+51.56%`). | Replaces flat 1D convolutions with spherical `Geo-GAT` layers and $\mathcal{L}_{\text{topo}}$, cutting EEG-FID by **56.92%** and $\mu$-wPLI error by **84.26%**. |
+| **WGAN-GP** | Voltage-space Wasserstein penalties stabilize amplitudes but ignore cross-spectral phase lags and C3/C4 asymmetry (`EEG-FID = 297.831`). | Adds explicit $\mathcal{L}_{\text{ERD}}$ and $\mathcal{L}_{\text{PSD}}$ constraints, reducing EEG-FID by **73.37%** and ERD error by **44.01%**. |
+| **SpectroGAN** | 2D STFT magnitude synthesis wraps phase modulo $2\pi$, degrading inter-electrode phase coherence (`PSD Cosine = 0.8176`). | Preserves phase-lagged quadrature relationships via FP32 FFT-Hilbert $\text{wPLI}$ supervision, lifting PSD cosine similarity to **0.9629**. |
+| **cVAE-EEG** | $\ell_1/\ell_2$ reconstruction and KL smoothing blur oscillatory peaks (`Global Std = 0.8412`, `ERD Err = 5.4120`). | Uses adversarial multi-branch critics and global RMS scaling to retain sharp sensorimotor rhythms (**+4.79 pp** mean decoder gain). |
+| **DDPM-EEG** | Slow reverse sampling (~38.5$\times$ slower than PASG-GAN) and unregularized multi-channel phase drift (`Mu wPLI Err = 0.1685`). | Delivers **~540 trials/s** single-T4 throughput with **70.80%** lower $\mu$-wPLI error and **+2.41 pp** higher mean decoder accuracy. |
+| **Riemannian-Mixup** | Non-generative convex interpolation inside the Session T hull; cannot sample *de novo* trajectories from latent noise (`NN dist = 0.318`). | Generates *de novo* trials from $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{128})$ with lower memorization (`NN dist = 0.842`) and superior ERD fidelity (**2.2920** vs. **3.3713**). |
+
+---
+
+## Mathematical Formulation & Core Equations
+
+### 1. Euclidean Alignment & Session Standardization
+$$\tilde{\mathbf{X}}^{(n)} = \bar{\mathbf{R}}_{s,\mathcal{D}}^{-1/2}\mathbf{X}^{(n)}, \qquad \hat{X}_{c,t}^{(n)} = \frac{\tilde{X}_{c,t}^{(n)} - \mu_{c,\mathcal{D}}}{\sigma_{c,\mathcal{D}} + \epsilon}$$
+
+### 2. Spherical Geodesic Distance & Geo-GAT Attention
+$$D_{\text{geo}}(i,j) = \frac{1}{\pi}\arccos\!\left(\operatorname{clip}(\hat{\mathbf{p}}_i^\top \hat{\mathbf{p}}_j, -1, 1)\right), \qquad \mathbf{A}^{(l,h)} = \operatorname{softmax}_j\!\left(\frac{\mathbf{Q}^{(l,h)}(\mathbf{K}^{(l,h)})^\top}{\sqrt{d_k}} - \gamma_l \mathbf{D}_{\text{geo}}\right)$$
+
+### 3. FiLM Conditioning & Global Trial-Level RMS Scaling
+$$\operatorname{FiLM}(\mathbf{H}, \mathbf{c})_{b,f,c,t} = H_{b,f,c,t}\cdot\big(1 + \gamma_{b,f}(\mathbf{c})\big) + \beta_{b,f}(\mathbf{c}), \qquad \hat{\mathbf{x}}_b = \alpha_{\text{out}}\frac{\mathbf{O}_b}{\sqrt{\frac{1}{CT}\sum_{c,t} O_{b,c,t}^2 + \epsilon}}$$
+
+### 4. Sinc-Hilbert Surrogate wPLI
+$$\mathbf{z}_b = \operatorname{IFFT}_t\!\big(\operatorname{FFT}_t(\mathbf{x}_{\text{bands}}[:,b]) \odot \mathbf{M}\big), \qquad \operatorname{wPLI}_b(i,j) = \operatorname{clip}\!\left(\frac{\left\vert{}\frac{1}{T}\sum_t \mathfrak{I}\{S_{ij,b}(t)\}\right\vert{}}{\frac{1}{T}\sum_t \vert{}\mathfrak{I}\{S_{ij,b}(t)\}\vert{} + 10^{-6}}, 0, 1\right)(1 - \delta_{ij})$$
+
+### 5. Composite Generator & Sample-Weighted Augmentation Objectives
+$$\mathcal{L}_G = \mathcal{L}_{\text{adv},G} + \lambda_{\text{cls}}\mathcal{L}_{\text{cls},G} + \lambda_{\text{topo}}\mathcal{L}_{\text{topo}} + \lambda_{\text{ERD}}\mathcal{L}_{\text{ERD}} + \lambda_{\text{PSD}}\mathcal{L}_{\text{PSD}}$$
+$$\mathcal{L}_{\text{aug}}(\phi) = \frac{1}{\vert{}\mathcal{D}_{\text{real}}\vert{} + \vert{}\mathcal{D}_{\text{syn}}\vert{}}\left[\sum_{(\mathbf{x}_i,y_i)\in\mathcal{D}_{\text{real}}} \mathcal{L}_{\text{CE}}(h_\phi(\mathbf{x}_i), y_i) + w_{\text{syn}}\sum_{(\hat{\mathbf{x}}_j,y_j)\in\mathcal{D}_{\text{syn}}} \mathcal{L}_{\text{CE}}(h_\phi(\hat{\mathbf{x}}_j), y_j)\right]$$
 
 ---
 
