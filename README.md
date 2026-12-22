@@ -38,6 +38,8 @@ Data scarcity, day-to-day non-stationarity, and prolonged calibration sessions r
 2. **Differentiable Sinc-Hilbert Connectivity Surrogate ($\Phi_{\text{conn}}$):** Computes multi-band single-epoch surrogate Weighted Phase Lag Index ($\text{wPLI}$) and Phase Locking Value ($\text{PLV}$) tensors in FP32 during backpropagation.
 3. **Tri-Branch Projection Discriminator ($D_\psi$):** Jointly critiques temporal waveforms, log-STFT spectrograms, and 8-channel connectivity tensors under spectral normalization, projection conditioning, AC-GAN classification loss, and lazy $\text{R}_1$ regularization.
 4. **Leakage-Controlled Calibration:** Pairs a Session-T EEGNet teacher ($6\times$ rejection sampling) with sample-weighted empirical risk minimization ($w_{\text{syn}} = 0.40$ full-session, $w_{\text{syn}} = 0.25$ for 15% LOSO).
+<img width="1344" height="756" alt="Architecture1" src="https://github.com/user-attachments/assets/78f65cd0-9f75-4cfb-9d3f-8e02b43e4cbe" />
+<img width="1344" height="756" alt="GAN structure" src="https://github.com/user-attachments/assets/488b053a-e95c-4c80-ae63-b547e78d41ab" />
 
 ---
 
@@ -181,3 +183,6 @@ python scripts/eval_downstream_bci.py --config configs/bcic_iv_2b.yaml
 
 ---
 
+
+
+```
